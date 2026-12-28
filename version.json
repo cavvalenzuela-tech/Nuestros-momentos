@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "files": {
+  "img/1.jpg": "895ba1b7dffd77ffdfcdc2ab420e74fea917572e7da0ed30b08122b6bfa705a4",
+  "img/10.jpg": "af7e746ebc0e70559f96114f2a530cf5d34c82f4b3c12ca2a104299d7c71a3e2",
+  "img/11.jpg": "ab3195d728b0d71a67c6535c2e6253ab041968dac8776473ee75499a59506615",
+  "img/12.jpg": "94ee2b1f3f839a077d10b301508ca453e7f2fde8b37e9db351618a07d5eb4453",
+  "img/13.jpg": "046ec51ea86eb5c5be42cc1d862dc3b5a31a1dc8f2f8c59bd3e789291ba21b99",
+  "img/2.jpg": "cfcb5fe78b6aced67cf78938a5617a58b2e49944818b26c6684598976d563b9e",
+  "img/3.jpg": "9e019c0d208013459c9ddad1fbe89f0961902920c6268769d0f813604fcd89a4",
+  "img/4.jpg": "daf876d32878ffa5db84e3029205af4e55a00aeb30cdb26fc370df7ae79c7835",
+  "img/5.jpg": "df76fd1fae715d79bcef51944afed0d2d9f2c38d75319d3c95bba9d05ff53d4f",
+  "img/5sq.jpg": "87259e2dad360d86116af72801df9b6384924f0dfcda022fce27699416326ea3",
+  "img/6.jpg": "1c7871dd5d52c990cf0dbc52d0d568da97c624961cfed8a0674d03c8f24cd47c",
+  "img/7.jpg": "5f1b8e2ead59d1b95f7bb4a6a42ee49577ecb566488cd98bb5818e62a39ccf59",
+  "img/8.jpg": "1b33b4d695496f5eef66849074cef68c14e2a7b728f872771edaca7d37465486",
+  "img/9.jpg": "2876e2ee65e55a93a8d11e6f6491a8e7cf37cd34fbd0ac5769d9c931fea6c2f1",
+  "index.html": "617902d1acb02f09dd9b7cb4d1627771040ffbe85c1a33f123ddd4e3a81a2e0b",
+  "vid/nuestros-momentos.mp4": "0f0e1f6a2e7aadc00d2de5f7c015d5cbe08d7b6b4e72789df6041826860dee66"
+ },
+ "sizes": {
+  "img/1.jpg": 166354,
+  "img/10.jpg": 246497,
+  "img/11.jpg": 146461,
+  "img/12.jpg": 145417,
+  "img/13.jpg": 145016,
+  "img/2.jpg": 403450,
+  "img/3.jpg": 165209,
+  "img/4.jpg": 148423,
+  "img/5.jpg": 387325,
+  "img/5sq.jpg": 209577,
+  "img/6.jpg": 380305,
+  "img/7.jpg": 247665,
+  "img/8.jpg": 195338,
+  "img/9.jpg": 127672,
+  "index.html": 29523,
+  "vid/nuestros-momentos.mp4": 17656722
+ }
+}
