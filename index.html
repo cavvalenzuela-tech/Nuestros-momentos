@@ -23,6 +23,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .carta{background:rgba(251,238,224,.07);border:1px solid rgba(255,180,138,.3);border-radius:18px;padding:18px 20px;margin:18px auto 0;max-width:430px;text-align:left}
 .carta p{max-width:none;margin:0 0 10px}
 .firma{font:700 30px/1 Caveat,cursive;color:var(--sun);text-align:right;margin:4px 0 0}
+.lista{list-style:none;padding:0;margin:14px auto 0;max-width:420px;text-align:left}
+.lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(255,180,138,.2);font-size:16px}
+.lista li span:last-child{color:var(--soft);text-align:right}
 .aviso{color:var(--soft);opacity:.8;font-size:13px;line-height:1.4;max-width:34ch;margin:12px auto 0;text-align:center}
 .prog{display:flex;justify-content:center;gap:6px;margin:4px 0 6px}
 .prog svg{width:22px;height:22px}
@@ -127,6 +130,16 @@ button:disabled{opacity:.4;cursor:default}
  <p class="aviso">Esta versión de prueba guarda tu avance para revisarlo juntos.</p>
  <button id="go">Empezar</button>
  <button class="verpeli" id="verpeli">Ver el video otra vez</button>
+ <button class="link" id="veravance">Ver avance</button>
+</section>
+
+<section id="avance">
+ <h2>Avance</h2>
+ <p class="sub">Lo que esta versión de prueba ha guardado en este teléfono.</p>
+ <ul class="lista" id="resumen"></ul>
+ <h2 style="margin-top:24px;font-size:30px">Juegos ganados</h2>
+ <ul class="lista" id="ganados"></ul>
+ <button id="volverinicio">Volver</button>
 </section>
 
 <section id="juego">
@@ -215,6 +228,10 @@ const sacudir=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList
 let nivel=0,limpiar=()=>{},desde=0,tic=null;
 const ESPERA=3600000;let prueba=location.hash==='#prueba';
 try{nivel=Math.min(+localStorage.getItem('nm-nivel')||0,fotos.length);desde=+localStorage.getItem('nm-desde')||0}catch(e){}
+let reg={entradas:[],ganados:[]};
+try{const r=JSON.parse(localStorage.getItem('nm-reg')||'null');if(r&&Array.isArray(r.entradas)&&Array.isArray(r.ganados))reg=r}catch(e){}
+const guardarReg=()=>{reg.entradas=reg.entradas.slice(-300);reg.ganados=reg.ganados.slice(-300);try{localStorage.setItem('nm-reg',JSON.stringify(reg))}catch(e){}};
+reg.entradas.push(Date.now());guardarReg();
 const guardar=()=>{try{localStorage.setItem('nm-nivel',nivel);localStorage.setItem('nm-desde',desde)}catch(e){}};
 const ver=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
 const estado=t=>{$('estado').textContent=t};
@@ -354,6 +371,7 @@ function premio(){
  const[s,t]=fotos[nivel],img=$('pimg');
  img.src=s;$('pfrase').textContent=t;
  $('ptitulo').textContent=`Recuerdo ${nivel+1} de ${fotos.length}`;
+ reg.ganados.push({j:nivel,t:Date.now()});guardarReg();
  nivel++;desde=Date.now();guardar();
  $('sig').textContent=nivel>=fotos.length?'Ver todos nuestros momentos':'Siguiente recuerdo';
  img.style.animation='none';void img.offsetWidth;img.style.animation='';
@@ -406,6 +424,17 @@ function final(){
  if(verCero||META<=Date.now())festejar();
 }
 $('go').addEventListener('click',jugar);
+const fecha=t=>{try{return new Date(t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
+function avance(){
+ const e=reg.entradas,fila=(a,b)=>`<li><span>${a}</span><span>${b}</span></li>`;
+ $('resumen').innerHTML=fila('Veces que entraste',e.length)+(e.length?fila('Primera vez',fecha(e[0]))+fila('Última vez',fecha(e[e.length-1])):'')+fila('Juegos ganados',`${nivel} de ${fotos.length}`);
+ const previos=Math.max(0,nivel-new Set(reg.ganados.filter(g=>g.j<nivel).map(g=>g.j)).size);
+ $('ganados').innerHTML=(previos?fila(`Ganados antes de esta versión`,`${previos}, sin fecha`):'')+
+  reg.ganados.map(g=>fila(`${g.j+1}. ${(juegos[g.j]||['',''])[1]}`,fecha(g.t))).join('')||'<li><span>Todavía ninguno</span><span></span></li>';
+ ver('avance');
+}
+$('veravance').addEventListener('click',avance);
+$('volverinicio').addEventListener('click',()=>ver('inicio'));
 $('sig').addEventListener('click',jugar);
 $('volver').addEventListener('click',jugar);
 const cinco=(el,fn)=>{let n=0,t0=0;el.addEventListener('click',()=>{const a=Date.now();n=a-t0<1500?n+1:1;t0=a;if(n>=5){n=0;fn()}})};
