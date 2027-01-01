@@ -127,7 +127,7 @@ button:disabled{opacity:.4;cursor:default}
   <p>Y al final te espera una gran sorpresa… pero para llegar a ella tendrás que ganarlos todos.</p>
   <p class="firma">Claudio</p>
  </div>
- <p class="aviso">Esta versión de prueba guarda tu avance para revisarlo juntos.</p>
+ <p class="aviso">Esta versión de prueba envía datos de uso anónimos, como entradas y juegos ganados.</p>
  <button id="go">Empezar</button>
  <button class="verpeli" id="verpeli">Ver el video otra vez</button>
  <button class="link" id="veravance">Ver avance</button>
@@ -232,6 +232,26 @@ let reg={entradas:[],ganados:[]};
 try{const r=JSON.parse(localStorage.getItem('nm-reg')||'null');if(r&&Array.isArray(r.entradas)&&Array.isArray(r.ganados))reg=r}catch(e){}
 const guardarReg=()=>{reg.entradas=reg.entradas.slice(-300);reg.ganados=reg.ganados.slice(-300);try{localStorage.setItem('nm-reg',JSON.stringify(reg))}catch(e){}};
 reg.entradas.push(Date.now());guardarReg();
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSennU7ayhPcVAoKPFmsuoH8YC7bPkkj_jTN2vncS2FQCf8yaA/formResponse';
+let uid='',nuevo=false;
+try{uid=localStorage.getItem('nm-id')||'';if(!uid){const a=new Uint8Array(5);crypto.getRandomValues(a);uid=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('nm-id',uid);nuevo=true}}catch(e){uid=uid||'sin-id'}
+let cola=[];try{cola=JSON.parse(localStorage.getItem('nm-cola')||'[]')||[]}catch(e){}
+const guardarCola=()=>{cola=cola.slice(-100);try{localStorage.setItem('nm-cola',JSON.stringify(cola))}catch(e){}};
+const hora=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}-${z(d.getMonth()+1)}-${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const origen=location.protocol==='file:'?'app':'web';
+let enviando=false;
+async function vaciar(){
+ if(enviando||!cola.length)return;enviando=true;
+ while(cola.length){
+  const[ev,de]=cola[0];
+  const b=new URLSearchParams();b.append('entry.402128047',uid);b.append('entry.896771601',ev);b.append('entry.136899041',de);
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',body:b})}catch(e){break}
+  cola.shift();guardarCola();
+ }
+ enviando=false;
+}
+const enviar=(ev,de)=>{cola.push([ev,`${de} · ${origen} · ${hora()}`]);guardarCola();vaciar()};
+addEventListener('online',vaciar);
 const guardar=()=>{try{localStorage.setItem('nm-nivel',nivel);localStorage.setItem('nm-desde',desde)}catch(e){}};
 const ver=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
 const estado=t=>{$('estado').textContent=t};
@@ -372,6 +392,7 @@ function premio(){
  img.src=s;$('pfrase').textContent=t;
  $('ptitulo').textContent=`Recuerdo ${nivel+1} de ${fotos.length}`;
  reg.ganados.push({j:nivel,t:Date.now()});guardarReg();
+ enviar('Juego ganado',`${nivel+1}. ${juegos[nivel][1]}`);
  nivel++;desde=Date.now();guardar();
  $('sig').textContent=nivel>=fotos.length?'Ver todos nuestros momentos':'Siguiente recuerdo';
  img.style.animation='none';void img.offsetWidth;img.style.animation='';
@@ -423,6 +444,8 @@ function final(){
  ver('final');
  if(verCero||META<=Date.now())festejar();
 }
+if(nuevo)enviar('Primera vez','instalación nueva');
+enviar('Entrada',`nivel ${Math.min(nivel,fotos.length)} de ${fotos.length}`);
 $('go').addEventListener('click',jugar);
 const fecha=t=>{try{return new Date(t).toLocaleString('es-CL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
 function avance(){
