@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "files": {
   "img/1.jpg": "895ba1b7dffd77ffdfcdc2ab420e74fea917572e7da0ed30b08122b6bfa705a4",
   "img/10.jpg": "af7e746ebc0e70559f96114f2a530cf5d34c82f4b3c12ca2a104299d7c71a3e2",
@@ -15,7 +15,7 @@
   "img/7.jpg": "5f1b8e2ead59d1b95f7bb4a6a42ee49577ecb566488cd98bb5818e62a39ccf59",
   "img/8.jpg": "1b33b4d695496f5eef66849074cef68c14e2a7b728f872771edaca7d37465486",
   "img/9.jpg": "2876e2ee65e55a93a8d11e6f6491a8e7cf37cd34fbd0ac5769d9c931fea6c2f1",
-  "index.html": "359c109997fcdac3d3ed44dd030adbd497c11fc5b0e4fc685b7d050c8acce06a",
+  "index.html": "9a95da16885002ed23e15bd31e1d70f087aa1d59ad2f363078a2631d88c27023",
   "vid/nuestros-momentos.mp4": "0f0e1f6a2e7aadc00d2de5f7c015d5cbe08d7b6b4e72789df6041826860dee66"
  },
  "sizes": {
@@ -33,7 +33,7 @@
   "img/7.jpg": 247665,
   "img/8.jpg": 195338,
   "img/9.jpg": 127672,
-  "index.html": 29243,
+  "index.html": 29449,
   "vid/nuestros-momentos.mp4": 17656722
  }
 }
